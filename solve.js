@@ -10,14 +10,14 @@ const m = k - 1; // degree of polynomial
 const roots = [];
 
 for (const key in data) {
-  if (key !== 'keys') {
-    const base = parseInt(data[key].base);
-    const valueStr = data[key].value;
+  if (key === 'keys') continue; // Skip the 'keys' section
 
-    // Convert from given base to decimal
-    const root = parseInt(valueStr, base);
-    roots.push(root);
-  }
+  const base = parseFloat(data[key].base);    // Convert base string to number
+  const exponent = parseFloat(data[key].value); // Convert value string to number (exponent)
+  
+  // Calculate root = base^exponent
+  const root = Math.pow(base, exponent);
+  roots.push(root);
 }
 
 console.log(`Decoded roots: ${roots}`);
